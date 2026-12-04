@@ -9,7 +9,7 @@ A service desk for gated apartment communities in India. Residents raise home-re
 | Layer | Choice |
 | --- | --- |
 | App | Next.js 15 (App Router), React 19, TypeScript (strict) |
-| Data | Prisma 6 ORM + SQLite (local file) with versioned migrations |
+| Data | Prisma 6 ORM + PostgreSQL (Neon on Vercel; PGlite locally, no Docker) with versioned migrations |
 | Validation | Zod, on every API input |
 | Auth | Email + password (scrypt hashes), opaque session token in an `httpOnly`, `SameSite=Lax` cookie, sessions stored hashed in the DB |
 | Tests | Vitest (service-level integration tests against a real migrated SQLite DB) |
@@ -26,6 +26,14 @@ npm ci
 ```powershell
 Copy-Item .env.example .env
 ```
+
+In one terminal, start the local PostgreSQL server (PGlite: Postgres in WebAssembly, data kept in `.pglite-data/`) and leave it running:
+
+```powershell
+npm run db:local
+```
+
+In a second terminal:
 
 ```powershell
 npm run setup
@@ -161,6 +169,10 @@ Operator scripts:
 * Provider records start as **Not verified**. Verification (`Not verified`, `In progress`, `Verified`, `Rejected`, `Suspended`) is changed only by an admin, with a required note. Every change is in the provider's audit history. Residents see a "not verified by your community" notice for unverified providers, and suspended or rejected providers cannot be assigned.
 * **Admin → Privacy** has operator-configurable placeholders: privacy-notice link, consent text (shown on the request form), retention period, and whether providers may see resident mobile numbers (off by default).
 * All seed data is fictional, uses the reserved `.test` domain, and is labelled **Demo** in the UI.
+
+## Live deployment (Vercel)
+
+A showcase deployment runs at <https://my-home-tau-lake.vercel.app> with the demo community and one-click demo sign-ins (`APP_ENV=staging`, `SEED_DEMO=true`). It uses Neon Postgres (Singapore), a private Vercel Blob store for attachments, and functions in `sin1`. `npm run vercel-build` applies migrations, seeds the demo data only when allowed, and builds. To redeploy from this folder: `npx vercel deploy --prod`. Do not put real residents' data in this showcase; for real use, deploy a separate project with `APP_ENV=production` and `npm run bootstrap` (see DEPLOYMENT.md).
 
 ## Design
 

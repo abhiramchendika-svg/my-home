@@ -1,5 +1,7 @@
 # Deployment and operations guide
 
+> **Update (Vercel):** the app now uses PostgreSQL and supports private Vercel Blob storage, and it is deployed on Vercel as a showcase. See "Live deployment" in the README. The single-server notes below still apply to self-hosting, with two changes. First, `DATABASE_URL`/`DATABASE_URL_UNPOOLED` must point to Postgres. Second, `npm run db:backup` is SQLite-only: use `pg_dump`, or Neon's point-in-time restore, instead. Rate limiting is per serverless instance on Vercel, so it is weaker there than on a single server.
+
 This guide covers the deployment shape that was actually verified: **one Node.js process, SQLite on a persistent disk, uploads on the same disk, behind a TLS-terminating reverse proxy.** That suits a single community or a small group of communities. The [Scaling beyond one server](#scaling-beyond-one-server) section lists what must change before running more than one instance.
 
 Nothing has been deployed. "Verified" below means it was run locally against a production build (`next build` + `next start`) with `APP_ENV=production` or `APP_ENV=staging`.
