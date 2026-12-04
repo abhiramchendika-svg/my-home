@@ -1,6 +1,6 @@
 // My Home data model.
-// SQLite is used for local development (no enums in SQLite, so
-// status/role fields are strings validated in src/server/domain).
+// PostgreSQL (Neon on Vercel; PGlite locally - see README). Status/role fields
+// are strings validated in src/server/domain.
 // Money is stored as integer paise. Timestamps are UTC; the UI renders IST.
 
 generator client {
@@ -8,8 +8,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooled connection used by the app
+  directUrl = env("DATABASE_URL_UNPOOLED") // direct connection used by migrations
 }
 
 model Community {

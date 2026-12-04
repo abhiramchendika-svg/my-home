@@ -208,6 +208,9 @@ describe("critical workflow: request → quote → assignment → completion →
     // The provider's assignment ended with the cancellation, so the job is no longer visible to them.
     await expectAppError(performAction(ravi, req.id, { type: "start_work" }), "NOT_FOUND");
 
+    // Search is case-insensitive on title and reference code.
+    expect((await listRequests(ops, { status: "all", q: "FLUSH TANK" })).map((r) => r.id)).toContain(req.id);
+    expect((await listRequests(ops, { status: "all", q: req.refCode.toLowerCase() })).map((r) => r.id)).toContain(req.id);
     // Queue filters: multi-status and closed views include the cancelled request; open view does not.
     expect((await listRequests(ops, { status: "CANCELLED,RESOLVED" })).map((r) => r.id)).toContain(req.id);
     expect((await listRequests(ops, { status: "open" })).map((r) => r.id)).not.toContain(req.id);

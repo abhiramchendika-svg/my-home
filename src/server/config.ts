@@ -12,6 +12,11 @@ const schema = z.object({
   APP_ORIGIN: z.string().optional(),
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
   UPLOAD_DIR: z.string().min(1).default("./storage/uploads"),
+  /** local | blob. Defaults to blob when a Vercel Blob token is present. */
+  FILE_STORAGE: z.enum(["local", "blob"]).optional(),
+  BLOB_READ_WRITE_TOKEN: z.string().optional(),
+  /** Load demo data during the build of a non-production deployment (showcase). */
+  SEED_DEMO: bool,
   MAX_UPLOAD_MB: z.coerce.number().int().min(1).max(20).default(5),
   SESSION_TTL_HOURS: z.coerce.number().int().min(1).max(720).default(72),
   SHOW_DEMO_LOGINS: bool,
@@ -24,6 +29,7 @@ const schema = z.object({
 });
 
 export type AppConfig = z.infer<typeof schema> & {
+  fileStorage: "local" | "blob";
   isProductionLike: boolean;
   secureCookies: boolean;
   sessionCookieName: string;
@@ -46,7 +52,14 @@ export function productionProblems(c: z.infer<typeof schema>): string[] {
       if (url && c.APP_ENV === "production" && url.protocol !== "https:") problems.push("APP_ORIGIN must use https in production.");
     }
   }
+  const storageKind = c.FILE_STORAGE ?? (c.BLOB_READ_WRITE_TOKEN ? "blob" : "local");
+  // Serverless hosts have an ephemeral filesystem: uploads written to disk would vanish.
+  if (process.env.VERCEL && storageKind === "local") {
+    problems.push("On Vercel, uploads need Vercel Blob: connect a private Blob store (sets BLOB_READ_WRITE_TOKEN).");
+  }
+  if (storageKind === "blob" && !c.BLOB_READ_WRITE_TOKEN) problems.push("FILE_STORAGE=blob requires BLOB_READ_WRITE_TOKEN.");
   if (c.APP_ENV === "production") {
+    if (c.SEED_DEMO) problems.push("SEED_DEMO must be false in production.");
     if (c.SHOW_DEMO_LOGINS) problems.push("SHOW_DEMO_LOGINS must be false in production.");
     if (c.NOTIFY_EMAIL_CHANNEL === "console" || c.NOTIFY_SMS_CHANNEL === "console") {
       problems.push("The 'console' notification channel only logs and must not be used in production. Use 'none' until a real provider is configured.");
@@ -74,6 +87,7 @@ export function getConfig(): AppConfig {
   const secureCookies = isProductionLike || process.env.NODE_ENV === "production";
   const config: AppConfig = {
     ...c,
+    fileStorage: c.FILE_STORAGE ?? (c.BLOB_READ_WRITE_TOKEN ? "blob" : "local"),
     APP_ORIGIN: c.APP_ORIGIN?.replace(/\/$/, ""),
     isProductionLike,
     secureCookies,

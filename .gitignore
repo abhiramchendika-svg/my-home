@@ -14,3 +14,5 @@ backups
 .claude
 .env.*
 !.env.example
+.pglite-data
+.env.backup-*

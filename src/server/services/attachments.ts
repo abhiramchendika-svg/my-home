@@ -66,7 +66,7 @@ export async function storeFiles(files: ValidatedFile[]) {
   const written: string[] = [];
   try {
     for (const f of files) {
-      await storage().put(f.key, f.data);
+      await storage().put(f.key, f.data, f.mime);
       written.push(f.key);
     }
   } catch (e) {

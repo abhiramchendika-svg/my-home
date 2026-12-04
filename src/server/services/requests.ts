@@ -143,7 +143,8 @@ export async function listRequests(actor: Actor, filters: ListFilters = {}) {
   }
   if (filters.q?.trim()) {
     const q = filters.q.trim();
-    and.push({ OR: [{ refCode: { contains: q.toUpperCase() } }, { title: { contains: q } }] });
+    // Postgres text matching is case-sensitive by default.
+    and.push({ OR: [{ refCode: { contains: q, mode: "insensitive" } }, { title: { contains: q, mode: "insensitive" } }] });
   }
 
   const rows = await prisma.serviceRequest.findMany({

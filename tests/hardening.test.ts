@@ -47,6 +47,7 @@ describe("configuration safety", () => {
     MAX_UPLOAD_MB: 5,
     SESSION_TTL_HOURS: 72,
     SHOW_DEMO_LOGINS: false,
+    SEED_DEMO: false,
     TRUST_PROXY: false,
     NOTIFY_EMAIL_CHANNEL: "none" as const,
     NOTIFY_SMS_CHANNEL: "none" as const,
@@ -64,6 +65,18 @@ describe("configuration safety", () => {
     expect(productionProblems({ ...base, APP_ORIGIN: "http://desk.example.in" }).join()).toMatch(/https/);
     expect(productionProblems({ ...base, APP_ORIGIN: "https://desk.example.in/app" }).join()).toMatch(/origin only/);
     expect(productionProblems({ ...base, APP_ENV: "staging", APP_ORIGIN: undefined }).join()).toMatch(/APP_ORIGIN/);
+    expect(productionProblems({ ...base, SEED_DEMO: true }).join()).toMatch(/SEED_DEMO/);
+    // A staging showcase may load demo data.
+    expect(productionProblems({ ...base, APP_ENV: "staging", SEED_DEMO: true, SHOW_DEMO_LOGINS: true })).toEqual([]);
+  });
+  it("refuses local-disk uploads on Vercel, where the filesystem is ephemeral", () => {
+    process.env.VERCEL = "1";
+    try {
+      expect(productionProblems({ ...base }).join()).toMatch(/Vercel Blob/);
+      expect(productionProblems({ ...base, BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_x" })).toEqual([]);
+    } finally {
+      delete process.env.VERCEL;
+    }
   });
   it("getConfig refuses to load an unsafe production environment", () => {
     process.env.APP_ENV = "production";

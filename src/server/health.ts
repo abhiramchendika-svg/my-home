@@ -28,6 +28,12 @@ export async function readinessChecks(): Promise<Record<string, Result>> {
   }
 
   try {
+    if (getConfig().fileStorage === "blob") {
+      // Private Blob store: configured token is required (connectivity is exercised on first upload).
+      if (!process.env.BLOB_READ_WRITE_TOKEN) throw new Error("BLOB_READ_WRITE_TOKEN missing");
+      out.uploads = "ok";
+      return finishChecks(out);
+    }
     const dir = path.resolve(process.env.UPLOAD_DIR ?? "./storage/uploads");
     await mkdir(dir, { recursive: true });
     await access(dir, constants.W_OK);
@@ -40,6 +46,10 @@ export async function readinessChecks(): Promise<Record<string, Result>> {
     log.error("health.uploads_failed", describeError(e));
   }
 
+  return finishChecks(out);
+}
+
+async function finishChecks(out: Record<string, Result>) {
   if (process.env.APP_ENV === "production" && out.database === "ok") {
     const demo = await prisma.user.count({ where: { isDemo: true } }).catch(() => -1);
     out.noDemoData = demo === 0 ? "ok" : "fail";

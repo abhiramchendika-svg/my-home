@@ -5,7 +5,7 @@
   "description": "My Home - service desk MVP for gated apartment communities in India",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -18,7 +18,9 @@
     "db:backup": "tsx --env-file-if-exists=.env scripts/backup.ts",
     "bootstrap": "tsx --env-file-if-exists=.env scripts/bootstrap.ts",
     "setup": "prisma migrate deploy && prisma db seed",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run audit && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run audit && npm run build",
+    "vercel-build": "prisma generate && prisma migrate deploy && prisma db seed && next build",
+    "db:local": "tsx scripts/pglite-server.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -27,12 +29,15 @@
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/instrument-sans": "^5.3.0",
     "@prisma/client": "^6.19.3",
+    "@vercel/blob": "^2.9.0",
     "next": "^15.5.29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1",
     "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
@@ -54,7 +59,10 @@
     "rollup": "npm:@rollup/wasm-node@^4",
     "postcss": "8.5.34",
     "effect": "3.22.6",
-    "deepmerge-ts": "8.0.2"
+    "deepmerge-ts": "8.0.2",
+    "@vercel/cli-config": {
+      "zod": "4.6.7"
+    }
   },
   "engines": {
     "node": ">=20.9.0"

@@ -2,7 +2,8 @@ import { prisma } from "../src/server/db";
 import { DEMO_ACCOUNTS, DEMO_PASSWORD, seedDemo } from "../src/server/seed/demo";
 
 async function main() {
-  if (process.env.APP_ENV === "production" || process.env.APP_ENV === "staging") {
+  const showcase = process.env.APP_ENV === "staging" && ["true", "1"].includes(process.env.SEED_DEMO ?? "");
+  if (process.env.APP_ENV === "production" || (process.env.APP_ENV === "staging" && !showcase)) {
     console.log(`APP_ENV=${process.env.APP_ENV}: demo seed skipped. Create the first admin with \`npm run bootstrap\`.`);
     return;
   }

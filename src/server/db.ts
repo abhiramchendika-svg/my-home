@@ -8,6 +8,14 @@ import { PrismaClient } from "@prisma/client";
  */
 export function normalizeDatabaseUrl(raw: string | undefined): string {
   if (!raw) throw new Error("DATABASE_URL is not set. Copy .env.example to .env and configure it.");
+  if (raw.startsWith("postgres")) {
+    const url = new URL(raw);
+    // Neon's pooled endpoint runs PgBouncer in transaction mode, which Prisma must be told about.
+    if (url.hostname.includes("-pooler") && !url.searchParams.has("pgbouncer")) url.searchParams.set("pgbouncer", "true");
+    // Serverless: keep each function instance's pool small so instances don't exhaust connections.
+    if (process.env.VERCEL && !url.searchParams.has("connection_limit")) url.searchParams.set("connection_limit", "5");
+    return url.toString();
+  }
   if (!raw.startsWith("file:")) return raw;
   const [base, query = ""] = raw.split("?");
   const params = new URLSearchParams(query);
