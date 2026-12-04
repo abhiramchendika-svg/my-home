@@ -73,9 +73,14 @@ const KEYS = Object.keys(schema.shape);
 
 export function getConfig(): AppConfig {
   // Cache keyed on the relevant variables, so a changed environment is never served stale.
-  const key = KEYS.map((k) => `${k}=${process.env[k] ?? ""}`).join("|");
+  const key = [...KEYS, "VERCEL_ENV", "VERCEL_PROJECT_PRODUCTION_URL"].map((k) => `${k}=${process.env[k] ?? ""}`).join("|");
   if (cached && cached.key === key) return cached.config;
-  const parsed = schema.safeParse(process.env);
+  // On Vercel production deployments, default the origin to the project's production domain.
+  const vercelOrigin =
+    process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : undefined;
+  const parsed = schema.safeParse({ ...process.env, APP_ORIGIN: process.env.APP_ORIGIN || vercelOrigin });
   if (!parsed.success) {
     const msg = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
     throw new Error(`Invalid configuration: ${msg}`);

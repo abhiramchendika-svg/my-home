@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.pglite-data
+storage
+backups
+backups-check
+*.db
+*.db-*
+.claude
+.next
+node_modules
+coverage

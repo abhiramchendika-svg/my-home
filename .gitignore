@@ -16,3 +16,6 @@ backups
 !.env.example
 .pglite-data
 .env.backup-*
+
+.vercel
+.env*

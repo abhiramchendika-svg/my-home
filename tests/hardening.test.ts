@@ -69,6 +69,24 @@ describe("configuration safety", () => {
     // A staging showcase may load demo data.
     expect(productionProblems({ ...base, APP_ENV: "staging", SEED_DEMO: true, SHOW_DEMO_LOGINS: true })).toEqual([]);
   });
+  it("defaults APP_ORIGIN to the Vercel production domain on production deployments only", () => {
+    const keep = { ...process.env };
+    try {
+      process.env.APP_ENV = "staging";
+      delete process.env.APP_ORIGIN;
+      process.env.BLOB_READ_WRITE_TOKEN = "vercel_blob_rw_x";
+      process.env.VERCEL_PROJECT_PRODUCTION_URL = "my-home.vercel.app";
+      process.env.VERCEL_ENV = "production";
+      expect(getConfig().APP_ORIGIN).toBe("https://my-home.vercel.app");
+      process.env.VERCEL_ENV = "preview";
+      expect(() => getConfig()).toThrow(/APP_ORIGIN is required/);
+    } finally {
+      for (const k of ["VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_ENV", "BLOB_READ_WRITE_TOKEN", "APP_ORIGIN", "APP_ENV"]) {
+        if (keep[k] === undefined) delete process.env[k];
+        else process.env[k] = keep[k];
+      }
+    }
+  });
   it("refuses local-disk uploads on Vercel, where the filesystem is ephemeral", () => {
     process.env.VERCEL = "1";
     try {
