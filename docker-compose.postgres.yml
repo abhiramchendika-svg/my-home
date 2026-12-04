@@ -1,0 +1,19 @@
+# Optional local Postgres for My Home. NOT used by default (the app uses SQLite).
+# See README "Moving to Postgres". Credentials below are for local development only.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: myhome
+      POSTGRES_PASSWORD: myhome
+      POSTGRES_DB: myhome
+    ports:
+      - "5432:5432"
+    volumes:
+      - myhome-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myhome"]
+      interval: 5s
+      retries: 10
+volumes:
+  myhome-pg:

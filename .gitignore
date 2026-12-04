@@ -1,0 +1,16 @@
+node_modules
+.next
+*.db
+*.db-journal
+.env
+storage/uploads
+storage/test-uploads
+next-env.d.ts
+*.tsbuildinfo
+coverage
+backups
+*.db-wal
+*.db-shm
+.claude
+.env.*
+!.env.example
