@@ -91,7 +91,7 @@ export async function seedDemo(options: { withRequests?: boolean } = {}) {
   // ---- Community 1: Bengaluru -------------------------------------------
   const neelgiri = await prisma.community.create({
     data: {
-      name: "Neelgiri Greens (Demo)",
+      name: "Neelgiri Greens",
       city: "Bengaluru – Whitefield",
       isDemo: true,
       consentText:
@@ -207,7 +207,7 @@ export async function seedDemo(options: { withRequests?: boolean } = {}) {
 
   // ---- Community 2: Hyderabad (used to prove community isolation) ---------
   const sagar = await prisma.community.create({
-    data: { name: "Sagar Vihar Residency (Demo)", city: "Hyderabad – Gachibowli", isDemo: true },
+    data: { name: "Sagar Vihar Residency", city: "Hyderabad – Gachibowli", isDemo: true },
   });
   const sUnit = await prisma.unit.create({ data: { communityId: sagar.id, tower: "2", flatNumber: "504", floor: 5, isDemo: true } });
   await prisma.unit.create({ data: { communityId: sagar.id, tower: "1", flatNumber: "201", floor: 2, isDemo: true } });

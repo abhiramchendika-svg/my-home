@@ -3,7 +3,7 @@ import { prisma } from "@/server/db";
 import { listProviders } from "@/server/services/admin";
 import { formatIndianMobile } from "@/lib/domain";
 import { formatDateTimeIST } from "@/lib/format";
-import { DemoBadge, EmptyState, VerificationBadge } from "@/components/ui";
+import { EmptyState, VerificationBadge } from "@/components/ui";
 import { ProviderCreateForm, ToggleActive, VerificationForm } from "@/components/AdminForms";
 
 export const metadata = { title: "Providers" };
@@ -32,7 +32,7 @@ export default async function ProvidersPage() {
             <section key={p.id} className="card" aria-labelledby={`prov-${p.id}`}>
               <div className="spread">
                 <h2 id={`prov-${p.id}`} style={{ margin: 0 }}>
-                  {p.name} <DemoBadge show={p.isDemo} />
+                  {p.name}
                 </h2>
                 <VerificationBadge status={p.verificationStatus} />
               </div>

@@ -1,6 +1,6 @@
 import { requirePageActor } from "@/server/auth/current";
 import { listUnits } from "@/server/services/admin";
-import { DemoBadge, EmptyState } from "@/components/ui";
+import { EmptyState } from "@/components/ui";
 import { ToggleActive, UnitForm } from "@/components/AdminForms";
 
 export const metadata = { title: "Units" };
@@ -40,7 +40,7 @@ export default async function UnitsPage() {
                     <tr key={u.id}>
                       <td>{u.tower}</td>
                       <td>
-                        {u.flatNumber} <DemoBadge show={u.isDemo} />
+                        {u.flatNumber}
                       </td>
                       <td>{u.floor ?? "—"}</td>
                       <td className="small">{u.memberships.map((m) => m.user.name).join(", ") || <span className="muted">None</span>}</td>

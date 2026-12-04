@@ -4,7 +4,7 @@ import { prisma } from "@/server/db";
 import { listRequests, queueSummary } from "@/server/services/requests";
 import { PRIORITIES, PRIORITY_LABELS, REQUEST_STATUSES, STATUS_LABELS, unitLabel, type RequestStatus } from "@/lib/domain";
 import { formatDateTimeIST, relativeAge } from "@/lib/format";
-import { DemoBadge, EmptyState, MiniJourney, PriorityBadge, Sla, StatusBadge } from "@/components/ui";
+import { EmptyState, MiniJourney, PriorityBadge, Sla, StatusBadge } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { FilterPanel } from "@/components/FilterPanel";
 
@@ -203,7 +203,7 @@ export default async function OpsQueue({ searchParams }: { searchParams: SP }) {
                     <td className="cell-title">
                       <Link href={`/requests/${r.id}`}>{r.title}</Link>
                       <div className="small muted">
-                        <span className="mono">{r.refCode}</span> · {r.category} <DemoBadge show={r.isDemo} />
+                        <span className="mono">{r.refCode}</span> · {r.category}
                       </div>
                     </td>
                     <td className="small" data-label="Flat">

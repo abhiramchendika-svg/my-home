@@ -17,7 +17,7 @@ import {
   type VisitWindow,
 } from "@/lib/domain";
 import { formatCalendarDate, formatDateTimeIST, formatINR } from "@/lib/format";
-import { DemoBadge, Journey, PriorityBadge, Sla, StatusBadge, VerificationBadge } from "@/components/ui";
+import { Journey, PriorityBadge, Sla, StatusBadge, VerificationBadge } from "@/components/ui";
 import { Icon, type IconName } from "@/components/Icon";
 import { ActionPanel } from "@/components/ActionPanel";
 
@@ -106,7 +106,6 @@ export default async function RequestPage({
           <span className="mono muted">{r.refCode}</span>
           <span className="muted small">·</span>
           <span className="muted small">{r.category.name}</span>
-          <DemoBadge show={r.isDemo} />
         </div>
         <h1>{r.title}</h1>
         <div className="row">

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { requirePageActor } from "@/server/auth/current";
-import { prisma } from "@/server/db";
 import { unreadCount } from "@/server/services/notifications";
 import { BrandMark } from "@/components/ui";
 import { PRODUCT_NAME, ROLE_HOME, ROLE_LABELS, type Role } from "@/lib/domain";
@@ -32,10 +31,7 @@ const NAV: Record<Role, NavItem[]> = {
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   // Pages enforce the forced password change themselves; the shell must still render the change screen.
   const actor = await requirePageActor(undefined, { allowPendingPasswordChange: true });
-  const [unread, community] = await Promise.all([
-    unreadCount(actor),
-    prisma.community.findUnique({ where: { id: actor.communityId }, select: { isDemo: true } }),
-  ]);
+  const unread = await unreadCount(actor);
   const links = actor.mustChangePassword ? [] : NAV[actor.role];
   const usesTabBar = links.length > 0 && links.length <= 3;
   return (
@@ -43,13 +39,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      {community?.isDemo && (
-        <div className="demo-banner" role="note">
-          <div>
-            <b>Demo</b> All people, flats and requests in this community are fictional seed data.
-          </div>
-        </div>
-      )}
       <header className="topbar">
         <div className="topbar-inner">
           <Link href={ROLE_HOME[actor.role]} className="brand">

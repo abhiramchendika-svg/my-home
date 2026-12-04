@@ -54,14 +54,6 @@ export function VerificationBadge({ status }: { status: string }) {
   return <span className={`badge tone-${VERIFY_TONE[s]}`}>{VERIFICATION_LABELS[s]}</span>;
 }
 
-export function DemoBadge({ show }: { show: boolean }) {
-  return show ? (
-    <span className="badge tone-demo" title="Seeded demo record">
-      Demo
-    </span>
-  ) : null;
-}
-
 /** Six-step lifecycle bar with the current stage highlighted. */
 export function Journey({ status }: { status: RequestStatus }) {
   const stage = journeyStage(status);
@@ -154,7 +146,6 @@ export function RequestCard({ r, viewer }: { r: RequestListItem; viewer: "reside
             </span>
           )}
           <span>Updated {relativeAge(r.updatedAt)}</span>
-          <DemoBadge show={r.isDemo} />
         </span>
         {r.next.responsible && (
           <span className={`next${yourMove ? " you" : ""}`}>

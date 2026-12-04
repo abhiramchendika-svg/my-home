@@ -112,9 +112,6 @@ p { margin: 0 0 var(--s-3); }
 hr.sep { border: 0; border-top: 1px solid var(--line); margin: var(--s-4) 0; }
 
 /* ---- App shell ---------------------------------------------------------- */
-.demo-banner { background: var(--ink-950); color: #d9cfbd; font-size: var(--fs-xs); letter-spacing: 0.02em; }
-.demo-banner div { max-width: var(--page-max); margin: 0 auto; padding: 0.3rem var(--s-4); display: flex; gap: var(--s-2); align-items: center; }
-.demo-banner b { color: var(--marigold); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.68rem; }
 
 .topbar { background: var(--ink-900); color: var(--paper); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--ink-700); }
 .topbar-inner { max-width: var(--page-max); margin: 0 auto; padding: 0.55rem var(--s-4); display: flex; align-items: center; gap: var(--s-4); min-height: 60px; }
@@ -536,7 +533,7 @@ ol.timeline .transition { display: inline-flex; gap: 0.35rem; align-items: cente
 
 /* ---- Print: request detail prints cleanly for office records ------------ */
 @media print {
-  .topbar, .tabbar, .subnav, .demo-banner, .area-actions, .crumbs { display: none !important; }
+  .topbar, .tabbar, .subnav, .area-actions, .crumbs { display: none !important; }
   body { background: #fff; }
   .card { box-shadow: none; border-color: #ccc; }
 }

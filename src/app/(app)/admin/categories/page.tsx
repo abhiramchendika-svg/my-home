@@ -1,6 +1,6 @@
 import { requirePageActor } from "@/server/auth/current";
 import { listCategories } from "@/server/services/admin";
-import { DemoBadge, EmptyState } from "@/components/ui";
+import { EmptyState } from "@/components/ui";
 import { CategoryForm, ToggleActive } from "@/components/AdminForms";
 
 export const metadata = { title: "Categories" };
@@ -39,7 +39,7 @@ export default async function CategoriesPage() {
                   {cats.map((c) => (
                     <tr key={c.id}>
                       <td>
-                        <b>{c.name}</b> <DemoBadge show={c.isDemo} />
+                        <b>{c.name}</b>
                         {c.description && <div className="small muted">{c.description}</div>}
                       </td>
                       <td className="num">{c.defaultResponseHours} h</td>

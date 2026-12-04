@@ -2,7 +2,6 @@ import { requirePageActor } from "@/server/auth/current";
 import { prisma } from "@/server/db";
 import { listMembers } from "@/server/services/admin";
 import { ROLE_LABELS, formatIndianMobile, unitLabel, type Role } from "@/lib/domain";
-import { DemoBadge } from "@/components/ui";
 import { MemberForm, ResetPassword, ToggleActive } from "@/components/AdminForms";
 
 export const metadata = { title: "Members" };
@@ -41,7 +40,7 @@ export default async function MembersPage() {
               {members.map((m) => (
                 <tr key={m.id}>
                   <td>
-                    {m.user.name} <DemoBadge show={m.user.isDemo} />
+                    {m.user.name}
                   </td>
                   <td className="small">{ROLE_LABELS[m.role as Role]}</td>
                   <td className="small">{m.unit ? unitLabel(m.unit) : m.provider?.name ?? "—"}</td>

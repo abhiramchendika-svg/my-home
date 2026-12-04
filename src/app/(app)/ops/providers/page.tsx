@@ -1,7 +1,7 @@
 import { requirePageActor } from "@/server/auth/current";
 import { listProviders } from "@/server/services/admin";
 import { formatIndianMobile } from "@/lib/domain";
-import { DemoBadge, EmptyState, VerificationBadge } from "@/components/ui";
+import { EmptyState, VerificationBadge } from "@/components/ui";
 
 export const metadata = { title: "Providers" };
 
@@ -34,7 +34,7 @@ export default async function OpsProviders() {
               {providers.map((p) => (
                 <tr key={p.id}>
                   <td>
-                    <b>{p.name}</b> <DemoBadge show={p.isDemo} />
+                    <b>{p.name}</b>
                     <div className="small muted">{p.contactName}</div>
                   </td>
                   <td className="small">{p.categories.map((c) => c.category.name).join(", ") || "—"}</td>
